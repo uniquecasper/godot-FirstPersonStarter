@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://b8drbos167vf8"]
+[gd_scene load_steps=3 format=3 uid="uid://b8drbos167vf8"]
 
 [ext_resource type="Script" path="res://Player/Head.gd" id="1_enjfg"]
+[ext_resource type="PackedScene" uid="uid://c8w4v2m7n5k1p" path="res://Player/Weapon.tscn" id="2_wpn02"]
 
 [node name="Head" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
@@ -8,3 +9,5 @@ script = ExtResource( "1_enjfg" )
 
 [node name="Camera" type="Camera3D" parent="."]
 current = true
+
+[node name="Weapon" parent="Camera" instance=ExtResource("2_wpn02")]

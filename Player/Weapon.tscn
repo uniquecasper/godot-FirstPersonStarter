@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://c8w4v2m7n5k1p"]
+
+[ext_resource type="Script" path="res://Player/Weapon.gd" id="1_wpn01"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.075, 0.09, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.1, 0.11, 0.13, 1)
+metallic = 0.8
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_barrel"]
+size = Vector3(0.036, 0.036, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grip"]
+size = Vector3(0.055, 0.13, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+transparency = 1
+albedo_color = Color(1, 0.82, 0.3, 0.9)
+emission_enabled = true
+emission = Color(1, 0.65, 0.15, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+radius = 0.045
+height = 0.09
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("1_wpn01")
+
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, -0.22, -0.44)
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+mesh = SubResource("BoxMesh_body")
+surface_material_override/0 = SubResource("StandardMaterial3D_body")
+
+[node name="Barrel" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.22)
+mesh = SubResource("BoxMesh_barrel")
+surface_material_override/0 = SubResource("StandardMaterial3D_accent")
+
+[node name="Grip" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, -0.085, 0.09)
+mesh = SubResource("BoxMesh_grip")
+surface_material_override/0 = SubResource("StandardMaterial3D_accent")
+
+[node name="Muzzle" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.34)
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="Model/Muzzle"]
+visible = false
+mesh = SubResource("SphereMesh_flash")
+surface_material_override/0 = SubResource("StandardMaterial3D_flash")
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Model/Muzzle"]
+visible = false
+light_color = Color(1, 0.78, 0.35, 1)
+light_energy = 2.5
+omni_range = 4.0

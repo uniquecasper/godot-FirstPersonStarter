@@ -1,0 +1,178 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4m9q7k2p6x8r"]
+
+[ext_resource type="Script" path="res://Player/HUD.gd" id="1_hud01"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.09, 0.11, 0.65)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud01")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterDot" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Top" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -14.0
+offset_right = 1.0
+offset_bottom = -5.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Bottom" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 5.0
+offset_right = 1.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Left" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -1.0
+offset_right = -5.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Right" type="ColorRect" parent="Root/Crosshair"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 14.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.9)
+
+[node name="Hitmarker" type="Control" parent="Root/Crosshair"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TL" type="ColorRect" parent="Root/Crosshair/Hitmarker"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = -3.0
+offset_bottom = -6.0
+rotation = 0.785398
+mouse_filter = 2
+color = Color(1, 0.35, 0.2, 1)
+
+[node name="TR" type="ColorRect" parent="Root/Crosshair/Hitmarker"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = -4.0
+offset_right = 9.0
+offset_bottom = -2.0
+rotation = -0.785398
+mouse_filter = 2
+color = Color(1, 0.35, 0.2, 1)
+
+[node name="BL" type="ColorRect" parent="Root/Crosshair/Hitmarker"]
+layout_mode = 0
+offset_left = -9.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 6.0
+rotation = -0.785398
+mouse_filter = 2
+color = Color(1, 0.35, 0.2, 1)
+
+[node name="BR" type="ColorRect" parent="Root/Crosshair/Hitmarker"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 9.0
+offset_bottom = 6.0
+rotation = 0.785398
+mouse_filter = 2
+color = Color(1, 0.35, 0.2, 1)
+
+[node name="AmmoPanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -96.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/AmmoPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Root/AmmoPanel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 2
+
+[node name="ReloadLabel" type="Label" parent="Root/AmmoPanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "RELOADING..."
+horizontal_alignment = 2
+
+[node name="AmmoLabel" type="Label" parent="Root/AmmoPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "12 / 12"
+horizontal_alignment = 2
